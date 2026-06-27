@@ -1,7 +1,10 @@
 <template>
   <nav :class="['nav', { 'nav--on': on }]">
     <div class="nav__inner container">
-      <a href="#" class="nav__logo">ELYX</a>
+      <a href="#" class="nav__logo">
+        <img src="/image/elyx logo dark.png" alt="Elyx Studio" class="nav__logo-img nav__logo-img--light" />
+        <img src="/image/elyx logo light.png" alt="Elyx Studio" class="nav__logo-img nav__logo-img--dark" />
+      </a>
       <button class="nav__toggle" @click="open = !open" aria-label="Menu">
         <span :class="['nav__line', { 'nav__line--x': open }]"></span>
       </button>
@@ -89,11 +92,26 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 }
 
 .nav__logo {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+
+.nav__logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.nav__logo-img--dark {
+  display: none;
+}
+
+[data-theme='dark'] .nav__logo-img--light {
+  display: none;
+}
+
+[data-theme='dark'] .nav__logo-img--dark {
+  display: block;
 }
 
 .nav__links {
